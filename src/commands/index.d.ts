@@ -384,6 +384,12 @@ declare namespace Cypress {
     asEnv(name: string): Chainable<any>
 
     /**
+     * Fetches all aliases provided in the array and yields their values.
+     * Retries if an alias does not exist yet.
+     */
+    aliases(aliases: string[]): Chainable<any[]>
+
+    /**
      * Confirms the element with the given selector
      * does NOT exist for the duration of the timeout.
      * You can use jQuery selectors.

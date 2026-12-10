@@ -471,6 +471,27 @@ cy.get('#items li').third().should('have.text', 'third')
 
 See [third.cy.js](./cypress/e2e/third.cy.js)
 
+### aliases
+
+A convenient way to get multiple aliased values
+
+```js
+cy.wrap('foo').as('a')
+cy.wrap('bar').as('b')
+cy.aliases(['a', 'b']).should('deep.equal', ['foo', 'bar'])
+```
+
+You can use `cy.then` or `cy.spread` to work with resolved values
+
+```ts
+cy.wrap('foo').as('a')
+cy.wrap('bar').as('b')
+cy.aliases(['a', 'b']).spread((a: unknown, b: unknown) => {
+  expect(a, 'a').to.equal('foo')
+  expect(b, 'b').to.equal('bar')
+})
+```
+
 ### asEnv
 
 Saves current subject in `Cypress.expose` object. Note: Cypress.expose object is reset before the spec run, but the changed values are passed from test to test. Thus you can easily pass a value from the first test to the second.

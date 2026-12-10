@@ -473,7 +473,7 @@ See [third.cy.js](./cypress/e2e/third.cy.js)
 
 ### asEnv
 
-Saves current subject in `Cypress.env` object. Note: Cypress.env object is reset before the spec run, but the changed values are passed from test to test. Thus you can easily pass a value from the first test to the second.
+Saves current subject in `Cypress.expose` object. Note: Cypress.expose object is reset before the spec run, but the changed values are passed from test to test. Thus you can easily pass a value from the first test to the second.
 
 ```js
 it('saves value in this test', () => {
@@ -481,7 +481,9 @@ it('saves value in this test', () => {
 })
 
 it('saved value is available in this test', () => {
-  expect(Cypress.env('greeting'), 'greeting').to.equal('hello, world')
+  expect(Cypress.expose('greeting'), 'greeting').to.equal(
+    'hello, world',
+  )
 })
 ```
 
@@ -581,7 +583,7 @@ cy.contains('Click to re-render').click()
 cy.detaches('#list')
 ```
 
-Sometimes the detachment can happen right with the action and the `cy.detaches(selector)` is _too late_. If you know the detachment might have already happened, you need to prepare for it by using an alias stored in the `Cypress.env` object:
+Sometimes the detachment can happen right with the action and the `cy.detaches(selector)` is _too late_. If you know the detachment might have already happened, you need to prepare for it by using an alias stored in the `Cypress.expose` object:
 
 ```js
 cy.get('#name2').asEnv('name')
@@ -589,7 +591,7 @@ cy.contains('Click to remove Joe').click()
 cy.detaches('@name')
 ```
 
-The jQuery object will be stored inside the `Cypress.env` under the `name` property.
+The jQuery object will be stored inside the `Cypress.expose` under the `name` property.
 
 See [detach.cy.js](./cypress/e2e/detach.cy.js)
 

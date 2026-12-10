@@ -4,7 +4,7 @@ const { registerQuery } = require('./utils')
 
 registerQuery('asEnv', (name) => {
   if (typeof name !== 'string') {
-    throw new Error(`Invalid cy.asEnv name ${index}`)
+    throw new Error(`Invalid cy.asEnv name "${name}"`)
   }
   if (!name) {
     throw new Error(`Empty cy.asEnv name`)
@@ -16,7 +16,7 @@ registerQuery('asEnv', (name) => {
     if (Cypress._.isNil(subject)) {
       throw new Error('No subject to save cy.asEnv')
     }
-    Cypress.env(name, subject)
+    Cypress.expose(name, subject)
     return subject
   }
 })

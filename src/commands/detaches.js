@@ -15,7 +15,7 @@ registerQuery('detaches', (selectorOrAlias) => {
 
   if (selectorOrAlias[0] === '@') {
     return () => {
-      const $el = Cypress.env(selectorOrAlias.slice(1))
+      const $el = Cypress.expose(selectorOrAlias.slice(1))
       if (!$el) {
         throw new Error(
           `Element with alias "${selectorOrAlias}" not found`,

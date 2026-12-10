@@ -1,10 +1,11 @@
 /// <reference types="cypress" />
+/// <reference path="../../src/commands/index.d.ts" />
 // @ts-check
 
 import '../../commands'
 
 it('does not have saved value yet', () => {
-  expect(Cypress.env('greeting'), 'greeting is undefined').to.be
+  expect(Cypress.expose('greeting'), 'greeting is undefined').to.be
     .undefined
 })
 
@@ -16,11 +17,15 @@ it('saves value in this test', () => {
 })
 
 it('saved value is available in this test', () => {
-  expect(Cypress.env('greeting'), 'greeting').to.equal('hello, world')
+  expect(Cypress.expose('greeting'), 'greeting').to.equal(
+    'hello, world',
+  )
 })
 
 it('saved value is available in this test too', () => {
-  expect(Cypress.env('greeting'), 'greeting').to.equal('hello, world')
+  expect(Cypress.expose('greeting'), 'greeting').to.equal(
+    'hello, world',
+  )
 })
 
 it('retries like all queries', () => {
@@ -33,7 +38,7 @@ it('retries like all queries', () => {
     .its('name')
     .should('equal', 'Joe')
     .then(() => {
-      expect(Cypress.env('person'), 'person').to.have.property(
+      expect(Cypress.expose('person'), 'person').to.have.property(
         'name',
         'Joe',
       )

@@ -492,6 +492,14 @@ cy.aliases(['a', 'b']).spread((a: unknown, b: unknown) => {
 })
 ```
 
+**Tip:** you don't have to prefix aliases with `@` character
+
+```js
+cy.aliases(['a', 'b'])
+// same as
+cy.aliases(['@a', '@b'])
+```
+
 ### asEnv
 
 Saves current subject in `Cypress.expose` object. Note: Cypress.expose object is reset before the spec run, but the changed values are passed from test to test. Thus you can easily pass a value from the first test to the second.

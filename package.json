@@ -29,7 +29,7 @@
     "cypress": "^16.5.1",
     "cypress-split": "^1.25.4",
     "prettier": "^3.6.2",
-    "semantic-release": "^25.0.2",
+    "semantic-release": "^26.0.0",
     "stop-only": "^3.1.2",
     "typescript": "^5.0.0"
   },
